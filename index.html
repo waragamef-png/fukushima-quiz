@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#d97706" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<title>ふくしまくクイズ</title>
+<script>
+  /* 最初の描画から向きに合わせる（横長なら横レイアウト） */
+  document.documentElement.setAttribute("data-layout",
+    window.innerWidth > window.innerHeight ? "landscape" : "portrait");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f8f5; --card:#ffffff; --ink:#1d2b20; --muted:#5c6d60; --line:#dde5dd;
+    --red:#c1272d; --red-dark:#8f1d21; --red-soft:#fdecec;
+    --green:#17663a; --green-dark:#0f4a27; --green-bright:#1f8a4a; --green-soft:#e6f4ea;
+    --gold:#c4901a; --gold-soft:#fdf3d7;
+    --shadow:0 8px 28px rgba(23,60,35,.10); --radius:24px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111713; --card:#1c2620; --ink:#eef3ee; --muted:#a9bbae; --line:#2e3d32;
+      --red:#e05a5a; --red-dark:#5e1518; --red-soft:#3a2323;
+      --green:#2e9e5b; --green-dark:#14532d; --green-bright:#5ec98a; --green-soft:#1e3528;
+      --gold:#e8c268; --gold-soft:#332c18;
+      --shadow:0 8px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ribbon{height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 28px, #fff 28px 36px, var(--green) 36px 64px, #fff 64px 72px)}
+  @media (prefers-color-scheme: dark){ .ribbon{background:repeating-linear-gradient(90deg,#a3242a 0 28px,#2a2a2a 28px 36px,#17663a 36px 64px,#2a2a2a 64px 72px)} }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 48px}
+  .top-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 2px 14px}
+  .party-label{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+  .party-label strong{color:var(--red);font-weight:900}
+  .snow{color:var(--muted);opacity:.7;font-size:18px;letter-spacing:6px;user-select:none}
+  .hidden{display:none !important}
+
+  /* 共通ステージ（問題・答え） */
+  .progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .q-count{font-size:clamp(17px,2vw,22px);font-weight:900}
+  .q-count span{color:var(--muted);font-weight:700}
+  .phase{font-size:clamp(14px,1.6vw,17px);font-weight:900;background:var(--card);border:1px solid var(--line);padding:7px 16px;border-radius:999px}
+  .phase.is-answer{background:var(--green-soft);border-color:var(--green-bright);color:var(--green)}
+  @media (prefers-color-scheme: dark){ .phase.is-answer{color:var(--green-bright)} }
+  .bar{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--green-bright),var(--green));border-radius:999px;transition:width .35s ease;width:10%}
+
+  .stage{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+    display:grid;grid-template-columns:1fr;align-items:stretch;
+  }
+  html[data-layout="landscape"] .stage{grid-template-columns:minmax(0,44%) minmax(0,56%)}
+  .stage-img{position:relative;background:#eef4ec}
+  @media (prefers-color-scheme: dark){ .stage-img{background:#1e2b22} }
+  .stage-img img{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:4/3}
+  html[data-layout="landscape"] .stage-img img{aspect-ratio:auto;position:absolute;inset:0}
+  .stage-body{padding:clamp(20px,3.2vw,40px);display:flex;flex-direction:column}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:clamp(13px,1.5vw,16px);font-weight:900;padding:7px 13px;border-radius:999px;line-height:1}
+  .badge-num{background:var(--green-soft);color:var(--green)}
+  @media (prefers-color-scheme: dark){ .badge-num{color:var(--green-bright)} }
+  .badge-parent{background:var(--gold-soft);color:#7a5a00;border:1px solid #ecd88a}
+  @media (prefers-color-scheme: dark){ .badge-parent{color:var(--gold);border-color:#5a4d22} }
+  .badge-answer{background:var(--red);color:#fff}
+
+  /* 問題ページ */
+  .question{font-size:clamp(26px,3.6vw,44px);line-height:1.5;font-weight:900;margin:2px 0 clamp(18px,2.6vw,30px);overflow-wrap:anywhere}
+  .choices{display:grid;gap:14px;margin-bottom:clamp(20px,3vw,34px)}
+  .choice{
+    display:flex;align-items:center;gap:16px;
+    min-height:clamp(64px,8vw,88px);padding:14px 20px;border-radius:18px;
+    background:var(--bg);border:2px solid var(--line);
+    font-size:clamp(20px,2.6vw,31px);font-weight:900;line-height:1.4;
+  }
+  .choice .letter{
+    flex:0 0 auto;width:clamp(44px,5vw,58px);height:clamp(44px,5vw,58px);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--card);border:2px solid var(--line);
+    font-size:clamp(19px,2.2vw,26px);font-weight:900;
+  }
+  .choice .text{flex:1;overflow-wrap:anywhere}
+
+  /* 答えページ */
+  .answer-lead{font-size:clamp(18px,2.2vw,26px);font-weight:900;color:var(--muted);margin:0 0 6px}
+  .answer-big{font-size:clamp(34px,4.8vw,58px);line-height:1.35;font-weight:900;color:var(--red);margin:0 0 clamp(16px,2.4vw,26px);overflow-wrap:anywhere}
+  .answer-big .letter{
+    display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+    width:1.35em;height:1.35em;border-radius:50%;margin-right:.28em;
+    background:var(--red);color:#fff;font-size:.72em;
+  }
+  .explain{background:var(--green-soft);border:1px solid var(--green-bright);border-radius:18px;padding:clamp(16px,2.4vw,26px);margin-bottom:clamp(20px,3vw,34px)}
+  .explain h3{margin:0 0 6px;font-size:clamp(15px,1.7vw,19px);font-weight:900;color:var(--green);letter-spacing:.05em}
+  @media (prefers-color-scheme: dark){ .explain h3{color:var(--green-bright)} }
+  .explain p{margin:0;font-size:clamp(19px,2.4vw,29px);line-height:1.75;font-weight:700}
+
+  /* ボタン */
+  .btn-row{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn-primary{
+    flex:1 1 260px;min-height:clamp(62px,7.5vw,80px);padding:14px 26px;
+    background:var(--red);color:#fff;border:none;border-radius:999px;
+    font-family:inherit;font-size:clamp(21px,2.6vw,30px);font-weight:900;cursor:pointer;
+    box-shadow:0 6px 0 var(--red-dark);transition:transform .08s, box-shadow .08s;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn-primary:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-dark)}
+  .btn-primary.green{background:var(--green);box-shadow:0 6px 0 var(--green-dark)}
+  .btn-primary.green:active{box-shadow:0 2px 0 var(--green-dark)}
+  .btn-back{
+    min-height:56px;padding:12px 20px;border-radius:999px;cursor:pointer;
+    background:transparent;border:2px solid var(--line);color:var(--muted);
+    font-family:inherit;font-size:clamp(15px,1.8vw,18px);font-weight:900;
+  }
+  .btn-back:active{opacity:.75}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* スタート／おわり */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1fr}
+  html[data-layout="landscape"] .hero{grid-template-columns:minmax(0,44%) minmax(0,56%)}
+  .hero-img{background:#fdf6e3}
+  .hero-img img{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:4/3}
+  html[data-layout="landscape"] .hero-img{position:relative}
+  html[data-layout="landscape"] .hero-img img{aspect-ratio:auto;position:absolute;inset:0}
+  .hero-body{padding:clamp(24px,3.6vw,44px);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .hero h1{font-size:clamp(40px,6vw,68px);line-height:1.15;margin:0 0 12px;font-weight:900;letter-spacing:.02em}
+  .hero h1 .accent{color:var(--red)}
+  .hero p.lead{font-size:clamp(17px,2.2vw,23px);color:var(--muted);margin:0 auto 8px;max-width:480px;font-weight:700}
+  .info-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 24px}
+  .info-chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:clamp(14px,1.7vw,17px);font-weight:700}
+  .info-chip.parent{background:var(--gold-soft);border-color:transparent}
+  .hero .btn-primary{flex:none;width:100%;max-width:400px}
+  .howto{text-align:left;background:var(--bg);border-radius:16px;padding:18px 20px;margin-top:26px;width:100%}
+  .howto h2{font-size:16px;margin:0 0 8px;font-weight:900}
+  .howto ul{margin:0;padding-left:1.2em;font-size:clamp(14.5px,1.8vw,17px);color:var(--muted);font-weight:700}
+  .howto li{margin:5px 0}
+
+  .answer-list{display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin:20px 0 26px;text-align:left}
+  @media (min-width:560px){ .answer-list{grid-template-columns:1fr 1fr} }
+  .answer-list div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:clamp(14.5px,1.8vw,17px);font-weight:700}
+  .answer-list b{color:var(--red);font-weight:900;margin-right:.5em}
+  .footer-note{text-align:center;font-size:13px;color:var(--muted);margin-top:18px;font-weight:700}
+
+  /* レイアウト切り替えボタン */
+  .top-actions{display:flex;align-items:center;gap:14px}
+  .layout-toggle{
+    min-height:44px;padding:9px 18px;border-radius:999px;cursor:pointer;
+    background:var(--card);border:2px solid var(--line);color:var(--ink);
+    font-family:inherit;font-size:15px;font-weight:900;white-space:nowrap;
+  }
+  .layout-toggle:active{opacity:.75}
+  @media (max-width:600px){
+    .top-meta{flex-wrap:wrap;row-gap:8px}
+    .party-label{font-size:13.5px}
+    .snow{display:none}
+    .layout-toggle{min-height:40px;padding:7px 14px;font-size:13.5px}
+  }
+  /* テレビなど大きな横画面ではボタン不要 */
+  @media (min-width:1600px) and (min-height:800px){ .layout-toggle{display:none} }
+
+  /* 縦レイアウト（手動で縦にした場合も含む） */
+  html[data-layout="portrait"] .wrap{max-width:860px}
+
+  /* 横レイアウト：左イラスト・右テキスト、1画面に収める */
+  html[data-layout="landscape"] .ribbon{height:6px}
+  html[data-layout="landscape"] .wrap{
+    max-width:1680px;height:calc(100vh - 6px);height:calc(100dvh - 6px);
+    padding:10px 18px 14px;display:flex;flex-direction:column;
+  }
+  html[data-layout="landscape"] .top-meta{margin:0 2px 8px;flex:0 0 auto}
+  html[data-layout="landscape"] .party-label{font-size:clamp(13px,2.2vmin,16px)}
+  html[data-layout="landscape"] .layout-toggle{min-height:40px;padding:7px 16px;font-size:14px}
+  html[data-layout="landscape"] section{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  html[data-layout="landscape"] .footer-note{display:none}
+  html[data-layout="landscape"] .hero,
+  html[data-layout="landscape"] .stage{flex:1 1 auto;min-height:0}
+  html[data-layout="landscape"] .progress-head{margin-bottom:6px;flex:0 0 auto}
+  html[data-layout="landscape"] .q-count{font-size:clamp(16px,3vmin,22px)}
+  html[data-layout="landscape"] .phase{font-size:clamp(13px,2.4vmin,17px);padding:5px 14px}
+  html[data-layout="landscape"] .bar{height:9px;margin-bottom:10px;flex:0 0 auto}
+  html[data-layout="landscape"] .stage-body,
+  html[data-layout="landscape"] .hero-body{
+    min-height:0;overflow-y:auto;
+    padding:clamp(14px,3.2vmin,36px) clamp(18px,3vw,40px);
+  }
+  html[data-layout="landscape"] .badge-row{margin-bottom:clamp(8px,1.8vmin,14px)}
+  html[data-layout="landscape"] .badge{font-size:clamp(12px,2.2vmin,16px);padding:6px 12px}
+  html[data-layout="landscape"] .question{
+    font-size:clamp(21px,5.2vmin,42px);line-height:1.45;
+    margin-bottom:clamp(12px,2.6vmin,26px);
+  }
+  html[data-layout="landscape"] .choices{gap:clamp(8px,1.8vmin,14px);margin-bottom:clamp(14px,3vmin,30px)}
+  html[data-layout="landscape"] .choice{
+    min-height:0;padding:clamp(8px,1.6vmin,14px) 18px;gap:14px;
+    font-size:clamp(17px,4vmin,30px);border-radius:16px;
+  }
+  html[data-layout="landscape"] .choice .letter{
+    width:clamp(36px,7vmin,54px);height:clamp(36px,7vmin,54px);
+    font-size:clamp(16px,3.4vmin,25px);
+  }
+  html[data-layout="landscape"] .answer-lead{font-size:clamp(16px,3.4vmin,25px)}
+  html[data-layout="landscape"] .answer-big{
+    font-size:clamp(30px,6.4vmin,54px);
+    margin-bottom:clamp(12px,2.6vmin,24px);
+  }
+  html[data-layout="landscape"] .explain{
+    padding:clamp(12px,2.4vmin,24px) clamp(16px,2.4vw,26px);
+    margin-bottom:clamp(14px,3vmin,30px);
+  }
+  html[data-layout="landscape"] .explain h3{font-size:clamp(13px,2.4vmin,18px)}
+  html[data-layout="landscape"] .explain p{font-size:clamp(16px,3.8vmin,27px);line-height:1.65}
+  html[data-layout="landscape"] .btn-primary{
+    min-height:clamp(50px,9.5vmin,76px);padding:10px 24px;
+    font-size:clamp(18px,4vmin,29px);
+  }
+  html[data-layout="landscape"] .btn-back{min-height:clamp(44px,8vmin,56px);font-size:clamp(14px,2.8vmin,18px)}
+  html[data-layout="landscape"] .hero h1{font-size:clamp(34px,9vmin,64px);margin-bottom:8px}
+  html[data-layout="landscape"] .hero p.lead{font-size:clamp(15px,3.4vmin,22px)}
+  html[data-layout="landscape"] .info-row{margin:12px 0 18px;gap:8px}
+  html[data-layout="landscape"] .info-chip{font-size:clamp(13px,2.6vmin,17px);padding:7px 14px}
+  html[data-layout="landscape"] .howto{margin-top:18px;padding:14px 18px}
+  html[data-layout="landscape"] .howto ul{font-size:clamp(13px,2.7vmin,17px)}
+  html[data-layout="landscape"] .howto li{margin:3px 0}
+  html[data-layout="landscape"] .answer-list{gap:7px;margin:14px 0 18px}
+  html[data-layout="landscape"] .answer-list div{
+    padding:7px 12px;font-size:clamp(13px,2.8vmin,17px);
+  }
+
+  /* スマホ横向きなど高さが低い横画面：さらに詰めて1画面に収める */
+  @media (max-height:520px){
+    html[data-layout="landscape"] .stage,
+    html[data-layout="landscape"] .hero{grid-template-columns:minmax(0,38%) minmax(0,62%)}
+    html[data-layout="landscape"] .wrap{padding:6px 12px 10px}
+    html[data-layout="landscape"] .top-meta{margin-bottom:4px}
+    html[data-layout="landscape"] .party-label{font-size:12.5px}
+    html[data-layout="landscape"] .snow{display:none}
+    html[data-layout="landscape"] .layout-toggle{min-height:34px;padding:5px 13px;font-size:13px}
+    html[data-layout="landscape"] .q-count{font-size:15px}
+    html[data-layout="landscape"] .phase{font-size:12.5px;padding:3px 11px}
+    html[data-layout="landscape"] .bar{height:6px;margin-bottom:6px}
+    html[data-layout="landscape"] .stage-body,
+    html[data-layout="landscape"] .hero-body{padding:10px 16px}
+    html[data-layout="landscape"] .badge-row{margin-bottom:6px}
+    html[data-layout="landscape"] .badge{font-size:11.5px;padding:4px 10px}
+    html[data-layout="landscape"] .question{font-size:19px;line-height:1.4;margin-bottom:9px}
+    html[data-layout="landscape"] .choices{gap:6px;margin-bottom:10px}
+    html[data-layout="landscape"] .choice{padding:5px 13px;gap:10px;font-size:16px;border-radius:13px}
+    html[data-layout="landscape"] .choice .letter{width:29px;height:29px;font-size:14.5px}
+    html[data-layout="landscape"] .answer-lead{font-size:15px;margin-bottom:2px}
+    html[data-layout="landscape"] .answer-big{font-size:27px;margin-bottom:9px}
+    html[data-layout="landscape"] .explain{padding:9px 14px;margin-bottom:10px;border-radius:14px}
+    html[data-layout="landscape"] .explain h3{font-size:12.5px}
+    html[data-layout="landscape"] .explain p{font-size:15px;line-height:1.55}
+    html[data-layout="landscape"] .btn-primary{min-height:44px;padding:7px 18px;font-size:17px;box-shadow:0 4px 0 var(--red-dark)}
+    html[data-layout="landscape"] .btn-primary.green{box-shadow:0 4px 0 var(--green-dark)}
+    html[data-layout="landscape"] .btn-back{min-height:40px;padding:7px 14px;font-size:13.5px}
+    html[data-layout="landscape"] .hero h1{font-size:27px;margin-bottom:4px}
+    html[data-layout="landscape"] .hero p.lead{font-size:13.5px;line-height:1.5}
+    html[data-layout="landscape"] .info-row{margin:8px 0 10px;gap:6px}
+    html[data-layout="landscape"] .info-chip{font-size:12px;padding:5px 10px}
+    html[data-layout="landscape"] .howto{margin-top:10px;padding:9px 14px;border-radius:12px}
+    html[data-layout="landscape"] .howto h2{font-size:13px;margin-bottom:3px}
+    html[data-layout="landscape"] .howto ul{font-size:12.5px;line-height:1.5}
+    html[data-layout="landscape"] .howto li{margin:1px 0}
+    html[data-layout="landscape"] .answer-list{gap:5px;margin:9px 0 11px}
+    html[data-layout="landscape"] .answer-list div{padding:4px 10px;font-size:12.5px;border-radius:9px}
+  }
+
+  /* 縦向きスマホで横レイアウトを強制したとき：文字側を広げて折り返しを減らす */
+  @media (max-width:600px){
+    html[data-layout="landscape"] .stage,
+    html[data-layout="landscape"] .hero{grid-template-columns:minmax(0,36%) minmax(0,64%)}
+    html[data-layout="landscape"] .stage-body,
+    html[data-layout="landscape"] .hero-body{padding:14px 14px}
+    html[data-layout="landscape"] .hero h1{font-size:28px}
+    html[data-layout="landscape"] .hero p.lead{font-size:14.5px}
+    html[data-layout="landscape"] .info-chip{font-size:12px;padding:6px 10px}
+    html[data-layout="landscape"] .howto{padding:12px 14px}
+    html[data-layout="landscape"] .howto ul{font-size:12.5px}
+    html[data-layout="landscape"] .question{font-size:20px}
+    html[data-layout="landscape"] .choice{font-size:16px;padding:8px 12px;gap:10px}
+    html[data-layout="landscape"] .choice .letter{width:32px;height:32px;font-size:15px}
+    html[data-layout="landscape"] .answer-big{font-size:27px}
+    html[data-layout="landscape"] .explain p{font-size:15.5px}
+    html[data-layout="landscape"] .btn-primary{font-size:17px;min-height:52px;padding:9px 14px}
+    html[data-layout="landscape"] .btn-back{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="ribbon" aria-hidden="true"></div>
+<div class="wrap">
+
+  <div class="top-meta">
+    <div class="party-label"><strong>クリスマス会</strong> ・ 2026年12月19日（土）</div>
+    <div class="top-actions">
+      <div class="snow" aria-hidden="true">✻ ✻ ✻</div>
+      <button class="layout-toggle" id="btn-layout" type="button" aria-pressed="false">横レイアウトに する</button>
+    </div>
+  </div>
+
+  <!-- スタート -->
+  <section id="screen-start">
+    <div class="hero">
+      <div class="hero-img">
+        <img src="assets/start.webp" alt="クリスマスツリーのまわりに集まる子どもたちのイラスト" width="608" height="608">
+      </div>
+      <div class="hero-body">
+        <h1>ふくしまく<br><span class="accent">クイズ</span></h1>
+        <p class="lead">ふくしまくの ことを、どれくらい しってるかな？<br>ぜんぶで 10もん あるよ。</p>
+        <div class="info-row">
+          <span class="info-chip">🎄 ぜんぶで 10もん</span>
+          <span class="info-chip">3たくクイズ</span>
+          <span class="info-chip parent">さいごの2もんは お父さん・お母さんクイズ</span>
+        </div>
+        <button class="btn-primary" id="btn-start" type="button">クイズを はじめる →</button>
+        <div class="howto">
+          <h2>あそびかた</h2>
+          <ul>
+            <li>もんだいを よんで、みんなで こたえを かんがえよう</li>
+            <li>こたえが きまったら「こたえを みる」を おしてね</li>
+            <li>9もんめと 10もんめは、お父さん・お母さんに きいてみよう</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="footer-note">大阪市福島区 ・ クリスマス会</p>
+  </section>
+
+  <!-- 問題／答え -->
+  <section id="screen-quiz" class="hidden" aria-live="polite">
+    <div class="progress-head">
+      <div class="q-count"><span id="q-now">1</span> もんめ <span>/ ぜんぶで 10もん</span></div>
+      <div class="phase" id="phase-label">もんだい</div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="すすみぐあい" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="bar-wrap">
+      <div class="bar-fill" id="bar-fill"></div>
+    </div>
+
+    <!-- 問題ページ -->
+    <div class="stage" id="page-question">
+      <div class="stage-img">
+        <img id="q-img" src="assets/q01.webp" alt="" width="608" height="608">
+      </div>
+      <div class="stage-body">
+        <div class="badge-row" id="q-badges"></div>
+        <div class="question" id="question-text"></div>
+        <div class="choices" id="choices"></div>
+        <div class="btn-row">
+          <button class="btn-back hidden" id="btn-prev" type="button">← まえの もんだい</button>
+          <button class="btn-primary" id="btn-show-answer" type="button">こたえを みる →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 答えページ -->
+    <div class="stage hidden" id="page-answer">
+      <div class="stage-img">
+        <img id="a-img" src="assets/a01.webp" alt="" width="608" height="608">
+      </div>
+      <div class="stage-body">
+        <div class="badge-row" id="a-badges"></div>
+        <p class="answer-lead">こたえは…</p>
+        <p class="answer-big" id="answer-text"></p>
+        <div class="explain">
+          <h3>かいせつ</h3>
+          <p id="explain-text"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn-back" id="btn-back-question" type="button">← もんだいに もどる</button>
+          <button class="btn-primary green" id="btn-next" type="button">つぎの もんだいへ →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- おわり -->
+  <section id="screen-finish" class="hidden">
+    <div class="hero">
+      <div class="hero-img">
+        <img src="assets/finish.webp" alt="紙ふぶきの中でよろこぶ子どもたちとクリスマスリースのイラスト" width="608" height="608">
+      </div>
+      <div class="hero-body">
+        <h1>おわり！<br><span class="accent">おつかれさま</span></h1>
+        <p class="lead">ふくしまくの ことが たくさん わかったね。<br>こたえの まとめだよ。</p>
+        <div class="answer-list" id="answer-list"></div>
+        <button class="btn-primary green" id="btn-restart" type="button">↻ はじめから あそぶ</button>
+      </div>
+    </div>
+    <p class="footer-note">ふくしまくクイズ ・ クリスマス会 2026年12月19日</p>
+  </section>
+
+</div>
+
+<script>
+var QUESTIONS = [
+  { q: "ふくしまくの「くのはな」は なに？",
+    choices: ["さくら", "のだふじ", "チューリップ"], answer: 1, parent: false,
+    explain: "福島区の「区の花」は のだふじ です。紫色の花が房になって垂れ下がります。",
+    qAlt: "公園の花壇をのぞきこむ子どもたちのイラスト",
+    aAlt: "紫色ののだふじの花が垂れ下がる藤棚の下を歩く子どもたちのイラスト" },
+  { q: "「のだふじ」の はなは 何色に ちかい？",
+    choices: ["あか", "むらさき", "きいろ"], answer: 1, parent: false,
+    explain: "のだふじの花は 紫色に近い色です。",
+    qAlt: "いろいろな色のクレヨンが入った箱のイラスト",
+    aAlt: "紫色ののだふじの花のアップのイラスト" },
+  { q: "ふくしまくの 北がわを ながれる 大きな川は？",
+    choices: ["よどがわ", "すみよしがわ", "にしがわ"], answer: 0, parent: false,
+    explain: "福島区の北側を流れる大きな川は 淀川（よどがわ）です。",
+    qAlt: "大きな川と向こう岸の町並みを眺める子どもたちのイラスト",
+    aAlt: "橋のかかる大きな川と船、向こう岸の町並みのイラスト" },
+  { q: "ふくしまくには 駅が ぜんぶで いくつ ある？",
+    choices: ["3つ", "9つ", "20こ"], answer: 1, parent: false,
+    explain: "福島区にある駅は全部で 9つ です。家族で最寄り駅の名前を数えてみてください。",
+    qAlt: "駅のホームで電車に手を振る子どもたちのイラスト",
+    aAlt: "線路の上に駅を表す丸が9つ並んだ路線図のイラスト" },
+  { q: "テレビの「ABC（朝日放送）」が ある たてものが集まった場所は？",
+    choices: ["ほたるまち", "うみべまち", "やまのまち"], answer: 0, parent: false,
+    explain: "テレビの ABC（朝日放送）がある場所は ほたるまち です。",
+    qAlt: "テレビスタジオのカメラと机のイラスト",
+    aAlt: "夕方の水辺に建つビル群と、水面に光るほたるのイラスト" },
+  { q: "「ほたるまち」の むかし あったものは？",
+    choices: ["びょういん", "すいぞくかん", "ゆうえんち"], answer: 0, parent: false,
+    explain: "ほたるまちの場所には、むかし 病院がありました。その跡地に今の建物が集まっています。",
+    qAlt: "むかしの町並みを描いたセピア色のイラスト",
+    aAlt: "赤い十字のマークがついた病院の建物と救急車のイラスト" },
+  { q: "ふくしまくに ある 大きな市場は？",
+    choices: ["おおさかし ちゅうおう おろしうり いちば", "さかなだけの 小さい店", "おもちゃ市場"], answer: 0, parent: false,
+    explain: "福島区にある大きな市場は 大阪市中央卸売市場です。魚や野菜などが集まります。",
+    qAlt: "木箱に入った魚と野菜のイラスト",
+    aAlt: "トラックやフォークリフトが行き交う大きな市場のイラスト" },
+  { q: "ふくしまくの おとなり に ない 区は どれ？",
+    choices: ["きたく", "このはなく", "てんのうじく"], answer: 2, parent: false,
+    explain: "天王寺区は福島区のお隣ではありません。北区と此花区はお隣の区です。",
+    qAlt: "色とりどりのパズルのピースでできた町の地図のイラスト",
+    aAlt: "真ん中の区のまわりに隣の区が並び、遠くに離れた区がある地図のイラスト" },
+  { q: "福島区ができたのは 何年？",
+    choices: ["1923年", "1943年", "1963年"], answer: 1, parent: true,
+    explain: "福島区ができたのは 1943年 です。ここからは保護者向けの問題です。",
+    qAlt: "開いた古いアルバムと砂時計、懐中時計のイラスト",
+    aAlt: "路面電車が走るむかしの町並みのイラスト" },
+  { q: "福島区の面積は 約何km²？",
+    choices: ["4.67", "14.67", "44.67"], answer: 0, parent: true, answerText: "約4.67 km²",
+    explain: "福島区の面積は 約4.67 km² です。大阪市の中でもコンパクトな区です。",
+    qAlt: "地図を定規と虫眼鏡で調べるイラスト",
+    aAlt: "川と海のあいだにある小さな区を上から見たイラスト" }
+];
+var LETTERS = ["A", "B", "C"];
+var current = 0;
+var showingAnswer = false;
+
+var elStart = document.getElementById("screen-start");
+var elQuiz = document.getElementById("screen-quiz");
+var elFinish = document.getElementById("screen-finish");
+var elQNow = document.getElementById("q-now");
+var elPhase = document.getElementById("phase-label");
+var elBarFill = document.getElementById("bar-fill");
+var elBarWrap = document.getElementById("bar-wrap");
+var elPageQ = document.getElementById("page-question");
+var elPageA = document.getElementById("page-answer");
+var elQImg = document.getElementById("q-img");
+var elAImg = document.getElementById("a-img");
+var elQBadges = document.getElementById("q-badges");
+var elABadges = document.getElementById("a-badges");
+var elQuestion = document.getElementById("question-text");
+var elChoices = document.getElementById("choices");
+var elAnswerText = document.getElementById("answer-text");
+var elExplain = document.getElementById("explain-text");
+var elBtnPrev = document.getElementById("btn-prev");
+var elBtnNext = document.getElementById("btn-next");
+var elBtnLayout = document.getElementById("btn-layout");
+
+/* 横／縦レイアウト：画面が横長なら自動で横、手動で選んだらそちらを優先 */
+var manualLayout = null;
+function currentLayout(){
+  if (manualLayout) return manualLayout;
+  return window.innerWidth > window.innerHeight ? "landscape" : "portrait";
+}
+function applyLayout(){
+  var mode = currentLayout();
+  document.documentElement.setAttribute("data-layout", mode);
+  elBtnLayout.textContent = mode === "landscape" ? "縦レイアウトに する" : "横レイアウトに する";
+  elBtnLayout.setAttribute("aria-pressed", manualLayout ? "true" : "false");
+}
+elBtnLayout.addEventListener("click", function(){
+  manualLayout = currentLayout() === "landscape" ? "portrait" : "landscape";
+  applyLayout();
+});
+window.addEventListener("resize", applyLayout);
+window.addEventListener("orientationchange", applyLayout);
+applyLayout();
+
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+
+function showScreen(name){
+  elStart.classList.toggle("hidden", name !== "start");
+  elQuiz.classList.toggle("hidden", name !== "quiz");
+  elFinish.classList.toggle("hidden", name !== "finish");
+  window.scrollTo(0, 0);
+}
+
+function makeBadges(el, item, isAnswer){
+  el.innerHTML = "";
+  var b1 = document.createElement("span");
+  b1.className = "badge " + (isAnswer ? "badge-answer" : "badge-num");
+  b1.textContent = "もんだい " + (current + 1) + (isAnswer ? " の こたえ" : "");
+  el.appendChild(b1);
+  if (item.parent) {
+    var b2 = document.createElement("span");
+    b2.className = "badge badge-parent";
+    b2.textContent = "お父さん・お母さんクイズ";
+    el.appendChild(b2);
+  }
+}
+
+function renderQuestion(){
+  showingAnswer = false;
+  var item = QUESTIONS[current];
+  elQNow.textContent = String(current + 1);
+  elPhase.textContent = "もんだい";
+  elPhase.classList.remove("is-answer");
+  elBarFill.style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+  elBarWrap.setAttribute("aria-valuenow", String(current + 1));
+
+  elQImg.src = (window.__IMG && window.__IMG["q" + pad(current + 1)]) || ("assets/q" + pad(current + 1) + ".webp");
+  elQImg.alt = item.qAlt;
+  makeBadges(elQBadges, item, false);
+  elQuestion.textContent = item.q;
+
+  elChoices.innerHTML = "";
+  item.choices.forEach(function(text, idx){
+    var row = document.createElement("div");
+    row.className = "choice";
+    var letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = LETTERS[idx];
+    var t = document.createElement("span");
+    t.className = "text";
+    t.textContent = text;
+    row.appendChild(letter);
+    row.appendChild(t);
+    elChoices.appendChild(row);
+  });
+
+  elBtnPrev.classList.toggle("hidden", current === 0);
+  elPageQ.classList.remove("hidden");
+  elPageA.classList.add("hidden");
+  window.scrollTo(0, 0);
+}
+
+function renderAnswer(){
+  showingAnswer = true;
+  var item = QUESTIONS[current];
+  elPhase.textContent = "こたえ";
+  elPhase.classList.add("is-answer");
+
+  elAImg.src = (window.__IMG && window.__IMG["a" + pad(current + 1)]) || ("assets/a" + pad(current + 1) + ".webp");
+  elAImg.alt = item.aAlt;
+  makeBadges(elABadges, item, true);
+
+  elAnswerText.innerHTML = "";
+  var letter = document.createElement("span");
+  letter.className = "letter";
+  letter.textContent = LETTERS[item.answer];
+  elAnswerText.appendChild(letter);
+  elAnswerText.appendChild(document.createTextNode(item.answerText || item.choices[item.answer]));
+  elExplain.textContent = item.explain;
+
+  elBtnNext.textContent = current === QUESTIONS.length - 1 ? "おわりへ →" : "つぎの もんだいへ →";
+  elPageQ.classList.add("hidden");
+  elPageA.classList.remove("hidden");
+  window.scrollTo(0, 0);
+  elBtnNext.focus({ preventScroll: true });
+}
+
+function showFinish(){
+  var list = document.getElementById("answer-list");
+  list.innerHTML = "";
+  QUESTIONS.forEach(function(item, i){
+    var div = document.createElement("div");
+    var b = document.createElement("b");
+    b.textContent = (i + 1) + "もんめ " + LETTERS[item.answer];
+    div.appendChild(b);
+    div.appendChild(document.createTextNode(item.answerText || item.choices[item.answer]));
+    list.appendChild(div);
+  });
+  showScreen("finish");
+}
+
+function startQuiz(){
+  current = 0;
+  showScreen("quiz");
+  renderQuestion();
+}
+
+document.getElementById("btn-start").addEventListener("click", startQuiz);
+document.getElementById("btn-restart").addEventListener("click", startQuiz);
+document.getElementById("btn-show-answer").addEventListener("click", renderAnswer);
+document.getElementById("btn-back-question").addEventListener("click", renderQuestion);
+elBtnPrev.addEventListener("click", function(){
+  if (current > 0) { current--; renderQuestion(); }
+});
+elBtnNext.addEventListener("click", function(){
+  if (current < QUESTIONS.length - 1) { current++; renderQuestion(); }
+  else { showFinish(); }
+});
+
+/* 司会用：矢印キーでも進める／戻れる */
+document.addEventListener("keydown", function(e){
+  if (elQuiz.classList.contains("hidden")) return;
+  if (e.key === "ArrowRight") {
+    if (!showingAnswer) renderAnswer();
+    else elBtnNext.click();
+  } else if (e.key === "ArrowLeft") {
+    if (showingAnswer) renderQuestion();
+    else if (current > 0) { current--; renderQuestion(); }
+  }
+});
+
+/* 画像を先読みして切り替えをなめらかに */
+QUESTIONS.forEach(function(_, i){
+  var q = new Image(); q.src = "assets/q" + pad(i + 1) + ".webp";
+  var a = new Image(); a.src = "assets/a" + pad(i + 1) + ".webp";
+});
+</script>
+
+<script>
+window.__IMG = {};
+(function(){
+  var keys = ["a01", "a02", "a03", "a04", "a05", "a06", "a07", "a08", "a09", "a10", "finish", "q01", "q02", "q03", "q04", "q05", "q06", "q07", "q08", "q09", "q10", "start"];
+  keys.forEach(function(k){
+    fetch('assets/'+k+'.txt').then(function(r){return r.text();}).then(function(t){
+      window.__IMG[k]='data:image/webp;base64,'+t.trim();
+      document.querySelectorAll('img[src="assets/'+k+'.webp"]').forEach(function(img){ img.src=window.__IMG[k]; });
+    }).catch(function(){});
+  });
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>
